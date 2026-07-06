@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DokiCue</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- 顶部工具栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">D</div>
+        <div>
+          <h1>DokiCue</h1>
+          <p>随机宅舞串烧编排器</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button>▶ 播放</button>
+        <button>⏮ 上一段</button>
+        <button>⏭ 下一段</button>
+        <button class="primary">+ 添加歌曲</button>
+        <button>保存工程</button>
+        <button>打开工程</button>
+        <button>随机排序</button>
+        <button>导出音频</button>
+        <button>导出歌单</button>
+      </div>
+    </header>
+
+    <!-- 主体区域 -->
+    <div class="workspace">
+      <main class="main-layout">
+      <!-- 中间编排区 -->
+      <section class="timeline-panel">
+        <div class="panel-header">
+          <div>
+            <h2>编排时间线</h2>
+            <p>总时长 12:48 · 歌曲 4 首 · 默认 .wav</p>
+          </div>
+          <button class="small-btn">切换列表视图</button>
+        </div>
+
+        <div class="timeline-viewport">
+          <div class="timeline-ruler">
+            <span>00:00</span>
+            <span>00:30</span>
+            <span>01:00</span>
+            <span>01:30</span>
+            <span>02:00</span>
+          </div>
+
+          <div class="timeline">
+            <div class="dance-section active">
+              <div class="countdown-clip">倒计时<br><span>3.5s</span></div>
+              <div class="song-clip">
+                <div class="clip-index">01</div>
+                <div class="clip-title">可愛くてごめん</div>
+                <div class="clip-meta">00:52 - 01:23 · 31s</div>
+              </div>
+            </div>
+
+            <div class="dance-section">
+              <div class="countdown-clip">倒计时<br><span>3.5s</span></div>
+              <div class="song-clip">
+                <div class="clip-index">02</div>
+                <div class="clip-title">INTERNET YAMERO</div>
+                <div class="clip-meta">01:10 - 01:42 · 32s</div>
+              </div>
+            </div>
+
+            <div class="dance-section">
+              <div class="countdown-clip">倒计时<br><span>3.5s</span></div>
+              <div class="song-clip">
+                <div class="clip-index">03</div>
+                <div class="clip-title">Snow halation</div>
+                <div class="clip-meta">00:58 - 01:36 · 38s</div>
+              </div>
+            </div>
+
+            <div class="dance-section">
+              <div class="countdown-clip">倒计时<br><span>3.5s</span></div>
+              <div class="song-clip">
+                <div class="clip-index">04</div>
+                <div class="clip-title">Tell Your World</div>
+                <div class="clip-meta">00:45 - 01:20 · 35s</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-playhead"></div>
+        </div>
+      </section>
+
+      <div class="vertical-resizer"></div>
+
+      <!-- 右侧素材库 -->
+      <aside class="library-panel">
+        <div class="panel-header compact">
+          <h2>素材库</h2>
+          <button class="small-btn">+ 导入</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active">曲库</button>
+          <button class="tab">片段库</button>
+          <button class="tab">链接导入</button>
+        </div>
+
+        <input class="search" type="text" placeholder="搜索歌名 / 标签 / 艺人" />
+
+        <div class="tag-row">
+          <span>宅舞</span>
+          <span>术曲</span>
+          <span>J-pop</span>
+          <span>可爱</span>
+          <span>燃</span>
+        </div>
+
+        <div class="asset-list">
+          <div class="asset-card">
+            <h3>可愛くてごめん</h3>
+            <p>HoneyWorks · BPM 160</p>
+            <p>时长 00:31</p>
+            <div class="card-actions">
+              <button>预览</button>
+              <button>添加</button>
+            </div>
+          </div>
+
+          <div class="asset-card">
+            <h3>INTERNET YAMERO</h3>
+            <p>Aiobahn · BPM 185</p>
+            <p>时长 00:32</p>
+            <div class="card-actions">
+              <button>预览</button>
+              <button>添加</button>
+            </div>
+          </div>
+
+          <div class="asset-card">
+            <h3>Snow halation</h3>
+            <p>μ's · BPM 173</p>
+            <p>时长 00:38</p>
+            <div class="card-actions">
+              <button>预览</button>
+              <button>添加</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <div class="horizontal-resizer"></div>
+
+    <!-- 底部波形裁剪区 -->
+    <footer class="editor-panel">
+      <div class="editor-header">
+        <div class="editor-title-group">
+          <div class="editor-label">片段编辑器</div>
+          <h2 class="editor-title">当前选中：01 可愛くてごめん</h2>
+          <div class="editor-meta">音频片段 · DEMO · 片段范围 00:52 - 01:23</div>
+        </div>
+      </div>
+
+      <div class="editor-controlbar">
+        <div class="transport-controls">
+          <button class="transport-button" data-transport="jump-start" title="跳到片段起点">|&lt;</button>
+          <button class="transport-button" data-transport="step-back" title="后退 1 秒">-1s</button>
+          <button class="transport-button play-clip-button" data-transport="play-toggle" title="播放/暂停">▶</button>
+          <button class="transport-button" data-transport="stop" title="停止">■</button>
+          <button class="transport-button" data-transport="step-forward" title="前进 1 秒">+1s</button>
+          <button class="transport-button" data-transport="jump-end" title="跳到片段终点">&gt;|</button>
+          <button class="transport-feature-button" data-transport="countdown-play">从 321 播放</button>
+          <button class="transport-feature-button" data-transport="transition-play">播放衔接</button>
+        </div>
+
+        <div class="time-controls"></div>
+      </div>
+
+      <div class="editor-wave-area">
+        <div class="waveform-ruler">
+          <span>00:40</span>
+          <span>00:50</span>
+          <span>01:00</span>
+          <span>01:10</span>
+          <span>01:20</span>
+          <span>01:30</span>
+        </div>
+
+        <div class="waveform">
+          <div class="wave waveform-layer"></div>
+          <div class="waveform-empty-state"></div>
+          <div class="selection">
+            <span class="handle left"></span>
+            <span class="handle right"></span>
+          </div>
+          <div class="waveform-playhead"></div>
+        </div>
+      </div>
+    </footer>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

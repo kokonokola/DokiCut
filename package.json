@@ -1,0 +1,13 @@
+{
+  "name": "dokicue",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DokiCue static UI prototype wrapped in Electron.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "latest"
+  }
+}
